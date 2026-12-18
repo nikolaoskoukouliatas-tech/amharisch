@@ -230,7 +230,9 @@
         h("span", { class: "syll" }, w.syll),
         h("button", { class: "play", type: "button", "aria-label": w.latin + " anhören", html: ICON.speaker, onclick: () => speak(w, false) }),
         h("button", { class: "slow", type: "button", onclick: () => speak(w, true) }, "Langsam anhören"),
-        w.audio ? null : h("span", { class: "chip" }, "Computerstimme, vorläufig"),
+        w.audio
+          ? (w.audioLabel ? h("span", { class: "chip" }, w.audioLabel) : null)
+          : h("span", { class: "chip" }, "Computerstimme, vorläufig"),
         h("p", { class: "explain" }, w.note),
         state.noVoice && !w.audio ? voiceNote() : null
       ]),

@@ -2,6 +2,7 @@
 // latin: Lautschrift in lateinischen Buchstaben (wird angezeigt)
 // ethi:  amharische Schreibweise, wird NICHT angezeigt, nur an die Computerstimme gegeben
 // audio: optional, Pfad zu einer echten Aufnahme (z. B. "audio/selam.mp3"). Wenn gesetzt, wird sie statt der Computerstimme abgespielt.
+// audioLabel: optional, kleiner Hinweis unter dem Wort, z. B. für Testaufnahmen.
 // Alle Inhalte sind noch nicht von Muttersprachlern geprüft.
 
 const LESSONS = [
@@ -15,7 +16,9 @@ const LESSONS = [
         syll: "se · lam",
         ethi: "ሰላም",
         de: "Hallo",
-        note: "Begrüßung zu jeder Tageszeit. Wörtlich bedeutet es „Frieden“."
+        note: "Begrüßung zu jeder Tageszeit. Wörtlich bedeutet es „Frieden“.",
+        audio: "audio/selam.mp3",
+        audioLabel: "Testaufnahme, wird noch ersetzt"
       },
       {
         id: "ameseginalehu",
