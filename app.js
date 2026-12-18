@@ -56,6 +56,7 @@
   // ---------- Aussprache ----------
 
   let amVoice = null;
+  let currentAudio = null;
   function findVoice() {
     if (!("speechSynthesis" in window)) return;
     const voices = window.speechSynthesis.getVoices();
@@ -63,14 +64,22 @@
   }
   if ("speechSynthesis" in window) {
     findVoice();
-    window.speechSynthesis.addEventListener("voiceschanged", findVoice);
+    window.speechSynthesis.addEventListener("voiceschanged", () => {
+      findVoice();
+      // Stimme kam erst später: Hinweis wieder ausblenden
+      if (amVoice && state.noVoice) { state.noVoice = false; render(); }
+    });
   }
 
   // Spielt ein Wort ab. Gibt false zurück, wenn es keine Möglichkeit gibt.
   function speak(word, slow) {
     if (word.audio) {
+      // vorherige Aufnahme stoppen, damit sich nichts überlagert
+      if (currentAudio) currentAudio.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       const a = new Audio(word.audio);
       a.playbackRate = slow ? 0.75 : 1;
+      currentAudio = a;
       a.play().catch(() => {});
       return true;
     }
@@ -79,6 +88,7 @@
       if (!state.noVoice) { state.noVoice = true; render(); }
       return false;
     }
+    if (currentAudio) currentAudio.pause();
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(word.ethi);
     u.voice = amVoice;
@@ -227,7 +237,7 @@
   function topbar(icon, label, onBack, done, total) {
     return h("div", { class: "topbar" }, [
       h("button", { class: "iconbtn", type: "button", "aria-label": label, html: icon, onclick: onBack }),
-      h("div", { class: "bar", role: "progressbar", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(done) },
+      h("div", { class: "bar", role: "progressbar", "aria-label": "Fortschritt", "aria-valuemin": "0", "aria-valuemax": String(total), "aria-valuenow": String(done) },
         h("div", { style: "width:" + Math.round((done / total) * 100) + "%" })),
       h("span", { class: "count" }, done + " von " + total)
     ]);
@@ -289,7 +299,7 @@
       if (answered && opt === q.answer) { cls += " right"; icon = ICON.check; }
       else if (answered && opt === state.picked) { cls += " wrong"; icon = ICON.cross; }
       return h("button", { class: cls, type: "button", disabled: answered, onclick: () => answer(opt) },
-        [h("span", {}, opt), icon ? h("span", { html: icon, "aria-label": opt === q.answer ? "richtig" : "falsch" }) : null]);
+        [h("span", {}, opt), icon ? h("span", { html: icon, role: "img", "aria-label": opt === q.answer ? "richtig" : "falsch" }) : null]);
     }));
 
     const lastQ = state.q + 1 >= state.questions.length;
