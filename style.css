@@ -1,38 +1,40 @@
+/* Farben aus Material: Teff-Beige, Kaffeebraun, Lalibela-Stein, Safran, Hochland-Grün */
 :root {
-  --paper: #F2F4EF;
-  --card: #FFFFFF;
-  --ink: #14262B;
-  --muted: #55635F;
-  --line: #CDD3C8;
-  --green: #1E6B52;
-  --green-soft: #DCEBE3;
+  --paper: #F5EFE4;
+  --card: #FFFDF8;
+  --ink: #2A1E17;
+  --muted: #6B5A4E;
+  --line: #DCCFBD;
+  --green: #2F6B4F;
+  --green-soft: #DDE9DF;
   --on-green: #FFFFFF;
-  --note: #F7E7B8;
-  --note-ink: #3D3519;
+  --note: #F3E2B8;
+  --note-ink: #3D2F12;
   --wrong: #A33B2B;
   --wrong-soft: #F6DED9;
-  --focus: #E0A526;
-  --sun: #E0A526;
+  --focus: #D69A1E;
+  --sun: #D69A1E;
   --stone: #9A4A2E;
-  --tibeb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M6 0 12 6 6 12 0 6z' fill='%231E6B52'/%3E%3Cpath d='M18 2 22 6 18 10 14 6z' fill='%23E0A526'/%3E%3Cpath d='M30 0 36 6 30 12 24 6z' fill='%23B8432F'/%3E%3C/svg%3E");
+  --tibeb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M6 0 12 6 6 12 0 6z' fill='%232F6B4F'/%3E%3Cpath d='M18 2 22 6 18 10 14 6z' fill='%23D69A1E'/%3E%3Cpath d='M30 0 36 6 30 12 24 6z' fill='%239A4A2E'/%3E%3C/svg%3E");
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #101A1C;
-    --card: #182528;
-    --ink: #E7ECE6;
-    --muted: #9BA9A4;
-    --line: #33443F;
-    --green: #4FA584;
-    --green-soft: #1D3A30;
-    --on-green: #0C1A15;
-    --note: #3A331C;
-    --note-ink: #F1E3B4;
+    --paper: #1A1410;
+    --card: #241C17;
+    --ink: #F1E8DC;
+    --muted: #B5A493;
+    --line: #3D3129;
+    --green: #6DB38E;
+    --green-soft: #22382C;
+    --on-green: #10180F;
+    --note: #3B2F17;
+    --note-ink: #F1E2B8;
     --wrong: #E58A7B;
     --wrong-soft: #3D2320;
     --stone: #D08A6A;
+    --tibeb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='12'%3E%3Cpath d='M6 0 12 6 6 12 0 6z' fill='%236DB38E'/%3E%3Cpath d='M18 2 22 6 18 10 14 6z' fill='%23D69A1E'/%3E%3Cpath d='M30 0 36 6 30 12 24 6z' fill='%23D08A6A'/%3E%3C/svg%3E");
     color-scheme: dark;
   }
 }
@@ -69,7 +71,21 @@ button { cursor: pointer; }
 .hero { display: flex; flex-direction: column; gap: 12px; }
 .hero-top { display: flex; align-items: center; gap: 16px; }
 .mark { display: block; width: 60px; height: 60px; flex: none; color: var(--stone); }
-.tibeb { height: 12px; background: var(--tibeb) repeat-x left center; opacity: 0.9; }
+.tibeb { height: 12px; background: var(--tibeb) repeat-x left center; }
+
+/* Tibeb-Band als Fortschritt: blasses Muster als Spur, volles Muster als erreichter Teil */
+.bar, .tibeb-progress { position: relative; height: 12px; overflow: hidden; }
+.bar { flex: 1; }
+.bar::before, .tibeb-progress::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--tibeb) repeat-x left center; opacity: 0.22;
+}
+.bar > div, .tibeb-progress > div {
+  position: relative; height: 100%;
+  background: var(--tibeb) repeat-x left center;
+  transition: width 0.3s;
+}
+.progress-label { font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Übersicht */
 .lessons { display: flex; flex-direction: column; gap: 10px; }
@@ -105,8 +121,6 @@ button { cursor: pointer; }
   flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%;
   background: transparent; display: grid; place-items: center; color: var(--ink);
 }
-.bar { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
-.bar > div { height: 100%; background: var(--green); border-radius: 4px; transition: width 0.2s; }
 .count { flex: none; font-size: 14px; font-weight: 600; color: var(--muted); }
 
 /* Lernkarte */
@@ -185,6 +199,6 @@ button { cursor: pointer; }
 .score b { display: block; font-size: 28px; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bar > div { transition: none; }
+  .bar > div, .tibeb-progress > div { transition: none; }
   .play:active { transform: none; }
 }

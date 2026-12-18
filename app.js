@@ -180,6 +180,7 @@
 
   function viewHome() {
     const progress = loadProgress();
+    const doneCount = LESSONS.filter(l => !l.locked && progress[l.id]).length;
     const items = LESSONS.map((l, i) => {
       const num = h("span", { class: "num" }, String(i + 1));
       if (l.locked) {
@@ -190,7 +191,7 @@
         ]);
       }
       const done = progress[l.id];
-      const sub = l.words.length + " Wörter" + (done ? " · zuletzt " + done.last + " von " + done.total + " richtig" : "");
+      const sub = done ? "Zuletzt " + done.last + " von " + done.total + " richtig" : l.words.length + " Wörter";
       return h("button", { class: "lesson open", type: "button", onclick: () => startLesson(l) }, [
         num,
         h("span", { class: "txt" }, [h("span", { class: "title" }, l.title), h("span", { class: "sub" }, sub)]),
@@ -208,7 +209,11 @@
           ])
         ]),
         h("p", { class: "muted" }, "Ohne Lesen und Schreiben. Eine Lektion dauert etwa fünf Minuten."),
-        h("div", { class: "tibeb", "aria-hidden": "true" })
+        h("div", { class: "stack" }, [
+          h("span", { class: "progress-label", id: "overall-label" }, doneCount + " von " + LESSONS.length + " Lektionen geschafft"),
+          h("div", { class: "tibeb-progress", role: "progressbar", "aria-labelledby": "overall-label", "aria-valuemin": "0", "aria-valuemax": String(LESSONS.length), "aria-valuenow": String(doneCount) },
+            h("div", { style: "width:" + Math.round((doneCount / LESSONS.length) * 100) + "%" }))
+        ])
       ]),
       h("div", { class: "lessons" }, items),
       h("p", { class: "note" }, "Testversion. Die Wörter sind noch nicht von Muttersprachlern geprüft, und die Aussprache kommt größtenteils von einer Computerstimme."),
