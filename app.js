@@ -13,6 +13,8 @@
     close: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
     check: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',
     cross: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>',
+    // Selbst gezeichnet: die ineinanderliegenden Kreuze auf dem Dach von Bete Giyorgis (Lalibela)
+    cross3: '<svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M20 2h24v18h18v24H44v18H20V44H2V20h18z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="miter"/><path d="M26 11h12v15h15v12H38v15H26V38H11V26h15z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M29.5 21h5v8.5H43v5h-8.5V43h-5v-8.5H21v-5h8.5z" fill="var(--sun)"/></svg>',
     lock: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
   };
 
@@ -197,14 +199,23 @@
     });
 
     return [
-      h("div", { class: "stack" }, [
-        h("span", { class: "eyebrow" }, "Amharisch · Grundlagen"),
-        h("h1", { tabindex: "-1" }, "Hören und sprechen"),
-        h("p", { class: "muted" }, "Ohne Lesen und Schreiben. Eine Lektion dauert etwa fünf Minuten.")
+      h("header", { class: "hero" }, [
+        h("div", { class: "hero-top" }, [
+          h("span", { html: ICON.cross3 }),
+          h("div", { class: "stack" }, [
+            h("span", { class: "eyebrow" }, "Amharisch · Grundlagen"),
+            h("h1", { tabindex: "-1" }, "Hören und sprechen")
+          ])
+        ]),
+        h("p", { class: "muted" }, "Ohne Lesen und Schreiben. Eine Lektion dauert etwa fünf Minuten."),
+        h("div", { class: "tibeb", "aria-hidden": "true" })
       ]),
       h("div", { class: "lessons" }, items),
-      h("p", { class: "note" }, "Testversion. Die Wörter sind noch nicht von Muttersprachlern geprüft, und die Aussprache kommt von einer Computerstimme."),
-      h("p", { class: "foot" }, "Dein Fortschritt wird nur in diesem Browser gespeichert.")
+      h("p", { class: "note" }, "Testversion. Die Wörter sind noch nicht von Muttersprachlern geprüft, und die Aussprache kommt größtenteils von einer Computerstimme."),
+      h("p", { class: "foot" }, [
+        "Das Zeichen oben ist dem Dach der Felsenkirche Bete Giyorgis in Lalibela nachempfunden. ",
+        "Dein Fortschritt wird nur in diesem Browser gespeichert."
+      ])
     ];
   }
 
@@ -300,6 +311,7 @@
     const l = state.lesson;
     const total = state.questions.length;
     return [
+      h("div", { class: "tibeb", "aria-hidden": "true" }),
       h("div", { class: "stack" }, [
         h("span", { class: "eyebrow" }, "Lektion " + (LESSONS.indexOf(l) + 1) + " · " + l.title),
         h("h1", { tabindex: "-1" }, "Geschafft"),
